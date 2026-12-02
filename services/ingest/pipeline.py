@@ -22,3 +22,9 @@ class BatchPipeline:
     def shutdown(self):
         # AUDIT[P3|AUD-1006|reliability]: Pipeline shutdown does not wait for in-flight batch acknowledgements
         self.sink.flush()
+
+    def dump_debug(self, payload):
+        # AUDIT[P3|AUD-1036|security]: Pipeline debug dump writes raw payloads to a world-readable temp file
+        path = self.debug_path
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(str(payload))
